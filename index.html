@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a4d">
+<meta name="description" content="Lista de la compra personal para el móvil y Windows. Los datos se guardan en cada aparato.">
+<title>Mi compra</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="tit">
+    <h1>Mi compra</h1>
+    <div class="sub" id="subtitulo">Próxima compra</div>
+  </div>
+  <div class="total"><b id="total">…</b><span id="nprod"></span><span id="sinc"></span></div>
+</header>
+
+<main>
+  <div id="banner"></div>
+  <div id="cuerpo">
+    <div class="add">
+      <input id="nuevo" list="catalogo" placeholder="Añadir producto…" autocomplete="off" enterkeyhint="done"
+             onkeydown="if(event.key==='Enter')anade()">
+      <datalist id="catalogo"></datalist>
+      <button class="btn mic" id="mic" hidden onclick="dicta()" aria-label="Añadir con la voz">🎤</button>
+      <button class="btn main" onclick="anade()">Añadir</button>
+    </div>
+    <div id="secciones"><div class="vacio">Cargando…</div></div>
+    <div id="panel"></div>
+    <div class="nota pie-lista">«Fijo»: lo pedís en 6 o más de los últimos 13 pedidos. «A veces»: está en 2 de los 4 últimos. Cantidad: la de la última vez. Lo de la otra temporada y la comida de mascotas no sale.
+      <button class="mas" onclick="listaNueva()">Empezar una lista nueva desde el historial</button></div>
+  </div>
+  <div class="nota pie-lista">Herramienta personal, no oficial y sin relación con Mercadona. Los datos se guardan en este aparato; si activáis la sincronización, viajan cifrados a vuestro repositorio privado.</div>
+</main>
+
+<nav class="barra">
+  <button onclick="abreHistorial()"><span class="ico">🧾</span>Historial</button>
+  <button onclick="abreAjustes()"><span class="ico">⚙️</span>Ajustes</button>
+  <button onclick="abreTienda()"><span class="ico">🧺</span>Tienda</button>
+  <button class="main" onclick="abreMercadona()"><span class="ico">🛒</span>Pasar a Mercadona</button>
+</nav>
+
+<div class="modal" id="m-mercadona"><div class="caja" id="mercadona-caja"></div></div>
+<div class="modal" id="m-historial"><div class="caja" id="historial-caja"></div></div>
+<div class="modal" id="m-ficha"><div class="caja" id="ficha-caja"></div></div>
+<div class="modal" id="m-ajustes"><div class="caja" id="ajustes-caja"></div></div>
+<div class="modal" id="m-tienda"><div class="caja" id="tienda-caja"></div></div>
+<input type="file" id="f-importar" accept=".json,application/json" hidden onchange="importaArchivo(this)">
+<input type="file" id="f-foto" accept="image/*" hidden onchange="fotoDeArchivo(this)">
+<div class="toast" id="toast"></div>
+<script src="motor.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
