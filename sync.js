@@ -108,7 +108,9 @@ const Sync = (() => {
       }
       const r = await subir(cfg, await cifra(unido, cfg), rem && rem.sha);
       if (r.ok) break;
-      if ((r.status === 409 || r.status === 422) && intento < 3) continue;   // otro aparato subió a la vez: se junta otra vez
+      if ((r.status === 409 || r.status === 422) && intento < 3) {   // otro aparato subió a la vez (o GitHub aún da el sha viejo): esperar y juntar otra vez
+        await new Promise(ok => setTimeout(ok, 800 * (intento + 1))); continue;
+      }
       throw await error(r);
     }
     const c = lee(); if (c) { c.ultimo = Date.now(); pon(c); }

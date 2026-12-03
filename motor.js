@@ -433,10 +433,10 @@
     return {sube, baja};
   }
   function seAcaba(l, prod, hoy) {   // lo compráis cada cierto tiempo, ya toca y no está en la lista
-    const activos = new Set(l.items.filter(x => !x.out && !x.casa).map(x => norm(x.nombre)));
+    const enLista = new Set(l.items.map(x => norm(x.nombre)));   // también lo marcado «Ya lo tengo» o quitado: ya está decidido
     const r = [];
     for (const s of prod.values()) {
-      if (s.tipo === "gato" || s.tipo === "fuera" || s.fechas.length < 3 || activos.has(norm(s.nombre))) continue;
+      if (s.tipo === "gato" || s.tipo === "fuera" || s.fechas.length < 3 || enLista.has(norm(s.nombre))) continue;
       const f = s.fechas.slice(0, 6), huecos = [];
       for (let k = 0; k + 1 < f.length; k++) huecos.push(dias(f[k + 1], f[k]));
       const cada = huecos.reduce((a, x) => a + x, 0) / huecos.length, hace = Math.max(0, dias(s.fecha_ult, hoy));

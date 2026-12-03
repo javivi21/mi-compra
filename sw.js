@@ -1,7 +1,7 @@
 "use strict";
 // Hace que «Mi compra» funcione sin conexión. Primero intenta la red (así llegan las versiones nuevas)
 // y, si no hay, usa la copia guardada. Cambia VERSION en cada entrega para limpiar copias viejas.
-const VERSION = "mi-compra-v4";
+const VERSION = "mi-compra-v5";
 const ARCHIVOS = ["./", "index.html", "estilo.css", "motor.js", "sync.js", "app.js", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-maskable.png"];
 
 self.addEventListener("install", e => {
