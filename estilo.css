@@ -171,4 +171,8 @@ textarea{width:100%;min-height:110px;border:1.5px dashed #b6beb8;border-radius:1
 .add .mic.on{background:var(--red-soft);border-color:var(--red)}
 #m-tienda label.extra{cursor:pointer}
 #m-tienda .extra.hecho span{text-decoration:line-through;color:var(--soft)}
-@media (min-width:900px){ body{font-size:16.5px} }
+/* Windows y pantallas anchas: misma columna que el móvil, centrada */
+@media (min-width:760px){
+  header{padding-left:max(14px, calc(50% - 360px));padding-right:max(14px, calc(50% - 360px))}
+  nav.barra{padding-left:max(8px, calc(50% - 360px));padding-right:max(8px, calc(50% - 360px))}
+}
